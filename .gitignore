@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+.streamlit/
+leads_*.csv
+leads_*.json
+leads_*.xlsx
+leads_*.pdf
+leads_*.md
+/tmp/
+dist/
+build/

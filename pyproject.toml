@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lead-hunter-ai"
+version = "1.0.0"
+description = "LeadHunter AI - Autonomous leadgen for web agencies from Google Maps + public data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name="LeadHunter AI"}]
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+  "pydantic-settings",
+  "requests",
+  "beautifulsoup4",
+  "lxml",
+  "python-dotenv",
+  "pandas",
+  "openpyxl",
+  "tldextract",
+  "phonenumbers",
+  "streamlit",
+  "httpx",
+  "jinja2",
+  "fpdf2",
+  "geopy"
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+leadhunter = "app.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*","api*"]

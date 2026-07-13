@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadHunter AI – Find Web Design Clients</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo"><i class="ri-focus-3-line"></i> LeadHunter AI</div>
+    <div class="sidebar-section">
+      <h4>🤖 AI Search</h4>
+      <textarea id="naturalQuery" placeholder="e.g. Restaurants in Paris with outdated websites"></textarea>
+      <div class="hint">Examples:<br>• Dentists in Tunisia without websites<br>• Hotels in Dubai with 200+ reviews<br>• Bakeries in Sousse</div>
+    </div>
+    <div class="sidebar-section">
+      <h4>🔧 Filters</h4>
+      <label>Business Type</label>
+      <select id="businessType">
+        <option>Restaurants</option><option>Bakeries</option><option>Hotels</option><option>Dentists</option><option>Doctors</option><option>Lawyers</option><option>Car Rental</option><option>Real Estate Agencies</option><option>Construction Companies</option><option>Insurance Agencies</option><option>Gyms</option><option>Hair Salons</option><option>Beauty Centers</option><option>Medical Clinics</option><option>Coffee Shops</option><option>Pharmacies</option><option>Architects</option><option>Travel Agencies</option><option>Accounting Firms</option><option>Marketing Agencies</option>
+      </select>
+      <div class="row">
+        <div><label>City</label><input id="city" placeholder="Paris"/></div>
+        <div><label>Country</label><input id="country" placeholder="France"/></div>
+      </div>
+      <label>Radius (km)</label><input type="range" id="radius" min="1" max="100" value="5"/><span id="radiusVal">5 km</span>
+      <label>Number of Leads</label><input type="range" id="numLeads" min="5" max="100" value="25"/><span id="numVal">25</span>
+      <label>Min Rating</label><input type="range" id="minRating" min="0" max="5" step="0.5" value="0"/><span id="ratingVal">0</span>
+      <label>Min Reviews</label><input type="number" id="minReviews" value="0" min="0"/>
+      <label>Website</label>
+      <select id="hasWebsite"><option value="doesnt_matter">Doesn't matter</option><option value="yes">Has Website</option><option value="no">No Website</option></select>
+      <div class="checkbox"><input type="checkbox" id="onlyOutdated"/> Only outdated</div>
+      <button id="huntBtn" class="primary"><i class="ri-rocket-2-line"></i> Hunt Leads</button>
+    </div>
+    <div class="sidebar-footer">
+      <small>Free: OSM + Public Data<br>Pro: Add GOOGLE_PLACES_API_KEY</small>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header>
+      <h1>🎯 Web Agency Lead Engine</h1>
+      <p>Discover businesses that need a website or redesign, ranked by buying probability</p>
+    </header>
+
+    <div id="metrics" class="metrics-grid"></div>
+
+    <div class="toolbar">
+      <input id="searchTable" placeholder="Search businesses..." />
+      <select id="priorityFilter"><option value="all">All Priorities</option><option value="Very High">Very High</option><option value="High">High</option><option value="Medium">Medium</option></select>
+      <select id="exportFormat"><option value="csv">CSV</option><option value="json">JSON</option><option value="md">Markdown</option><option value="xlsx">Excel</option></select>
+      <button id="exportBtn"><i class="ri-download-line"></i> Export</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="leadsTable">
+        <thead>
+          <tr>
+            <th>Business</th><th>Category</th><th>Location</th><th>Rating</th><th>Reviews</th><th>Website</th><th>Web Score</th><th>Lead Score</th><th>Priority</th><th>Service</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="11" class="empty">👈 Configure filters and click Hunt Leads. Try AI search like "Restaurants in Paris with outdated websites"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="detailPanel" class="detail-panel hidden"></div>
+  </main>
+</div>
+
+<!-- Modal for contact -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
